@@ -12,6 +12,7 @@ ATVOSS（Ascend C Templates for Vector Operator Subroutines）是一套基于[As
 ## 环境准备
 
 ### 系统要求
+
 ATVOSS支持源码编译，进行源码编译前，请确保如下基础依赖、NPU驱动和固件已安装。
 
 1. **安装依赖**
@@ -35,8 +36,8 @@ ATVOSS支持源码编译，进行源码编译前，请确保如下基础依赖�
 
    安装指导详见《[CANN 软件安装指南](https://www.hiascend.com/document/redirect/CannCommunityInstSoftware)》中“安装指南 > 安装NPU驱动和固件”。
 
-
 ## 环境准备
+
 - **支持的产品**
     - Ascend 950PR/Ascend 950DT
 
@@ -47,6 +48,7 @@ ATVOSS支持源码编译，进行源码编译前，请确保如下基础依赖�
 单击[下载链接](https://ascend.devcloud.huaweicloud.com/artifactory/cann-run-mirror/software/master/)，选择最新发布日期对应的目录，根据实际产品型号和环境架构，获取```Ascend-cann-toolkit_${cann_version}_linux-${arch}.run```。
 
 #### 2. 安装软件包
+
 1. **安装社区CANN toolkit包**
 
     ```bash
@@ -56,6 +58,7 @@ ATVOSS支持源码编译，进行源码编译前，请确保如下基础依赖�
     # 安装命令
     ./Ascend-cann-toolkit_${cann_version}_linux-${arch}.run --install --force --install-path=${install_path}
     ```
+
     - \$\{cann\_version\}：表示CANN包版本号。
     - \$\{arch\}：表示CPU架构，如aarch64、x86_64。
     - \$\{install\_path\}：表示指定安装路径，默认安装在`/usr/local/Ascend`目录。
@@ -64,19 +67,24 @@ ATVOSS支持源码编译，进行源码编译前，请确保如下基础依赖�
 
 安装完CANN包或进入Docker容器后，需验证环境和驱动是否正常。
 
--   **检查NPU设备**（仿真执行，跳过此步骤）：
+- **检查NPU设备**（仿真执行，跳过此步骤）：
+
     ```bash
     # 运行npu-smi，若能正常显示设备信息，则驱动正常
     npu-smi info
     ```
--   **检查CANN安装**：
+
+- **检查CANN安装**：
+
     ```bash
     # 查看CANN Toolkit版本信息（非root用户，将/usr/local替换为${HOME}）
     cat /usr/local/Ascend/cann/opp/version.info
     ```
+
 ## 环境变量配置
 
 按需选择合适的命令使环境变量生效。
+
 ```bash
 # 默认路径安装，以root用户为例（非root用户，将/usr/local替换为${HOME}）
 source /usr/local/Ascend/cann/set_env.sh
@@ -100,28 +108,37 @@ git clone -b master git@gitcode.com:cann/atvoss.git
 
 1. 编译example
    ATVOSS仓提供一键式编译examples的能力，可以指定单个example编译(例如，编译examples/rms_norm目录里的用例)
+
    ```bash
    bash scripts/build.sh -DSOC=ascend950 rms_norm
    ```
+
 2. 单样例执行（依赖Device环境）
    编译完成后会生成`output/bin/rms_norm`可执行文件
+
    ```bash
    ./output/bin/rms_norm --shape=512,3
    ```
+
 3. 仿真执行（不依赖Device环境）
     利用cannsim实现仿真运行, 将上述执行脚本写到自建的Shell脚本，如run.sh中
+
     ```shell
     # run.sh
     ./output/bin/rms_norm --shape=512,3
     ```
+
     给自建的run.sh增加可执行权限，然后使用仿真命令cannsim执行
+
     ```bash
     chmod +x run.sh
     cannsim record ./run.sh -s Ascend950 --gen-report
     ```
+
     执行完成后会在当前目录生成一个cannsim_xxx的结果文件夹。
     
 若提示如下信息，则说明算子运行成功，精度校验通过。更详细的用例执行流程请参阅[样例介绍](../examples/README.md)。
+
 ```bash
 Accuracy verification passed.
 ```
@@ -129,25 +146,30 @@ Accuracy verification passed.
 ## UT测试（可选）
 
 1. 编译&执行host_ut
+
    ```bash
    bash scripts/build.sh -DSOC=ascend950 --host_ut
    ```
+
    编译完成会直接运行host_ut并输出ut执行结果。
 
 ## ST测试（可选）
-	 
+  
 1. 编译st
+
    ```bash
    bash scripts/build.sh -DSOC=ascend950 --st ${st_case_name}
    ```
-	 
+  
 2. 执行st
+
    ```bash
    cannsim record ./output/bin/${st_case_name} -s Ascend950 --gen-report
    ```
 
 ## 相关文档
+
 - [项目整体介绍](./summary.md) - 项目介绍
 - [目录结构](./directory_structure.md) - 目录结构
-- [开发者指南](./tutorials/developer_guide.md) - 详细的开发流程
-- [API文档](./api/README.md) - API文档
+- [开发者指南](./zh/tutorials/developer_guide.md) - 详细的开发流程
+- [API文档](./zh/api/README.md) - API文档

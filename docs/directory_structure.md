@@ -6,7 +6,7 @@ Atvoss 是一个基于 AscendC 的高性能深度学习算子开发框架，提�
 
 ## 根目录结构
 
-```
+```text
 atvoss/
 ├── CMakeLists.txt           # 顶层 CMake 构建配置
 ├── README.md                # 项目说明文档
@@ -20,7 +20,7 @@ atvoss/
 
 ## include/ 核心头文件目录
 
-```
+```text
 include/
 ├── atvoss.h                 # 主入口头文件
 │
@@ -66,7 +66,7 @@ include/
 
 ## examples/ 示例代码目录
 
-```
+```text
 examples/
 ├── CMakeLists.txt            # 示例整体构建配置
 ├── README.md                 # 示例使用说明
@@ -87,20 +87,22 @@ examples/
 
 ## docs/ 文档目录
 
-```
+```text
 docs/
 ├── quick_start.md            # 快速开始指南
 ├── summary.md                # 项目整体介绍
 ├── directory_structure.md    # 项目目录结构
-├── api/                      # API文档目录
-├── tutorials/                # 教程
-│   └── developer_guide.md    # 算子开发指南
+├── zh/                       # 中文文档目录
+│   ├── api/                  # API文档目录
+│   └── tutorials/            # 教程
+│       └── developer_guide.md # 算子开发指南
+├── en/                       # 英文文档目录，结构与zh/完全一致
 └── images/                   # 文档配图
 ```
 
 ## tests/ 测试目录
 
-```
+```text
 tests/
 ├── CMakeLists.txt            # 测试构建配置
 │
@@ -120,7 +122,7 @@ tests/
 
 ## scripts/ 构建脚本目录
 
-```
+```text
 scripts/
 └── build.sh                  # 主要构建脚本
                             # 支持参数：-DSOC=<arch>
@@ -128,7 +130,8 @@ scripts/
 ```
 
 ## 相关文档
+
 - [项目整体介绍](./summary.md) - 项目介绍
 - [快速开始](./quick_start.md) - 快速开始
-- [开发者指南](./tutorials/developer_guide.md) - 详细的开发流程
-- [API文档](./api/README.md) - API文档
+- [开发者指南](./zh/tutorials/developer_guide.md) - 详细的开发流程
+- [API文档](./zh/api/README.md) - API文档

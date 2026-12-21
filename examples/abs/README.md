@@ -1,7 +1,11 @@
 # Abs算子样例
+
+简体中文 | [English](README_en.md)
+
 ## 概述
 
 样例概述：本样例介绍了利用ATVOSS实现Abs单算子并完成功能验证
+
 - Abs算子功能：实现一个Tensor的取绝对值运算
 
 ## 算子描述
@@ -46,6 +50,7 @@
   </tbody></table>
 
 ## 样例支持的产品
+
 - Ascend 950PR/Ascend 950DT
 
 ## 目录结构
@@ -57,13 +62,17 @@
 | [README.md](./README.md) | Abs样例算子的说明文档 |
 
 ## Abs样例算子的编译和运行
+
 - 编译
 在代码仓根目录下执行：
+
 ```bash
 bash scripts/build.sh -DSOC=ascend950 abs
 ```
+
 - 运行
 在代码仓目录下执行：
+
 ```bash
 output/bin/abs --help // 查看帮助
 output/bin/abs --shape=16,32 // 运行样例

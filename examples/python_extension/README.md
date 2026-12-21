@@ -1,5 +1,7 @@
 # PyTorch 调用
 
+简体中文 | [English](README_en.md)
+
 ## 简介
 
 本文档演示如何基于 **ATVOSS** 与 [PyTorch Extension](https://docs.pytorch.org/tutorials/extension.html) 机制开发自定义 NPU 算子，并将其无缝集成到 PyTorch API 中，供用户直接调用。
@@ -29,11 +31,13 @@ cd examples/python_extension
 ```
 
 ### 1. 安装 Python 依赖
+
 ```sh
 python3 -m pip install -r requirements.txt
 ```
 
 ### 2. 构建 Wheel 包
+
 ```sh
 # -n: 使用当前环境（非隔离构建）
 python3 -m build --wheel -n
@@ -43,10 +47,12 @@ python3 -m build --wheel -n
 `ascend_ops-1.0.0-${python_version}-abi3-${arch}.whl`
 
 其中：
+
 - `${python_version}`：Python 版本标识（如 `cp38` 表示 Python 3.8）
 - `${arch}`：CPU 架构（如 `x86_64` 或 `aarch64`）
 
 ### 3. 安装扩展包
+
 ```sh
 python3 -m pip install dist/*.whl --force-reinstall --no-deps
 ```
@@ -54,7 +60,9 @@ python3 -m pip install dist/*.whl --force-reinstall --no-deps
 > **说明**：`--no-deps` 避免重复安装已满足的依赖；`--force-reinstall` 确保覆盖旧版本。
 
 ### 4. （可选）清理编译缓存
+
 若需重新构建，请先清理历史编译产物：
+
 ```sh
 python setup.py clean
 ```
@@ -65,10 +73,10 @@ python setup.py clean
 
 当前已提供算子: [torch.abs](./csrc/abs/ascend950/abs.cpp) 。
 
-
 ## 算子调用
 
 安装完成后，您可以像使用普通PyTorch操作一样使用NPU算子，以abs算子调用为例。
+
 ```python
 import torch
 import torch_npu
@@ -79,7 +87,6 @@ a_npu = a.npu()
 result_npu = torch.ops.ascend_ops.abs(a_npu)
 ```
 
-
 ## 开发指南：新增一个算子
 
 为了实现一个新算子(如`abs`)，您只需要提供一个C++实现即可。
@@ -87,13 +94,16 @@ result_npu = torch.ops.ascend_ops.abs(a_npu)
 1. 首先您需要在csrc目录下使用算子名`abs`建立一个文件夹，在此文件夹内使用你当前想要开发的soc名建立一个子文件夹`ascend950`。
 
 2. 在soc目录下新建一个`CMakeLists.txt`
-    ```
+
+    ```text
     add_sources("--npu-arch=dav-3510")
     ```
+
     这里`dav-3510`为ascend950芯片对应的编译参数，获取方法参考[NpuArch说明和使用指导](https://gitcode.com/cann/ops-math/wiki/NpuArch%E8%AF%B4%E6%98%8E%E5%92%8C%E4%BD%BF%E7%94%A8%E6%8C%87%E5%AF%BC.md)。
 
 3. 在soc目录下新建一个`abs.cpp`(建议使用算子名为文件名)。这个文件包含了开发一个AI Core算子所需要的全部模块。
     - 算子Schema注册
+
     ```cpp
     // Register the operator's schema
     TORCH_LIBRARY_FRAGMENT(EXTENSION_MODULE_NAME, m)
@@ -103,6 +113,7 @@ result_npu = torch.ops.ascend_ops.abs(a_npu)
     ```
 
     - 算子Meta Function实现 & 注册
+
     ```cpp
     // Meta function implementation of Abs
     torch::Tensor abs_meta(const torch::Tensor &x)
@@ -119,6 +130,7 @@ result_npu = torch.ops.ascend_ops.abs(a_npu)
     ```
 
     - 算子Kernel实现 (Ascend C)
+
     ```cpp
     template <typename T>
     struct AbsConfig {
@@ -127,6 +139,7 @@ result_npu = torch.ops.ascend_ops.abs(a_npu)
     ```
 
     - 算子NPU调用实现 & 注册
+
     ```cpp
     torch::Tensor abs_npu(const torch::Tensor &x)
     {
@@ -153,8 +166,8 @@ result_npu = torch.ops.ascend_ops.abs(a_npu)
         m.impl("abs", abs_npu);
     }
     ```
-具体代码可以参考[abs.cpp](./csrc/abs/ascend950/abs.cpp)
+
+    具体代码可以参考[abs.cpp](./csrc/abs/ascend950/abs.cpp)
 
 4. 参考[安装步骤](#atvoss-安装)章节重新构建Wheel包并安装。
 5. 基于pytest测试算子API，请参考[test_abs.py](tests/abs/test_abs.py)的实现; 
-

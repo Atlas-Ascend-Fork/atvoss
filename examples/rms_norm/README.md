@@ -1,14 +1,17 @@
 # RmsNorm算子样例
+
+简体中文 | [English](README_en.md)
+
 ## 概述
 
 样例概述：本样例介绍了利用ATVOSS实现RmsNorm单算子并完成功能验证
+
 - 算子功能：RmsNorm算子是大模型常用的归一化操作，相比LayerNorm算子，其去掉了减去均值的部分
 - 调用方式：Kernel直调
 
-
 ## 样例支持的产品
-- Ascend 950PR/Ascend 950DT
 
+- Ascend 950PR/Ascend 950DT
 
 ## 算子描述
 
@@ -18,6 +21,7 @@
   $$
 
 - 算子规格：
+
 <table style="undefined;table-layout: fixed; width: 1005px"><colgroup>
   <col style="width: 170px">
   <col style="width: 170px">
@@ -74,13 +78,17 @@
 | [README.md](./README.md) | RmsNorm样例算子的说明文档 |
 
 ## RmsNorm样例算子的编译和运行
+
 - 编译
 在代码仓根目录下执行：
+
 ```bash
 bash scripts/build.sh -DSOC=ascend950 rms_norm
 ```
+
 - 运行
 在代码仓目录下执行：
+
 ```bash
 output/bin/rms_norm --help // 查看帮助
 output/bin/rms_norm --shape=16,32 // 运行样例

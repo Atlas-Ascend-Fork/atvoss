@@ -1,7 +1,11 @@
 # Muls算子样例
+
+简体中文 | [English](README_en.md)
+
 ## 概述
 
 样例概述：本样例介绍了利用ATVOSS实现Muls单算子并完成功能验证，重点展示了根据用户不同输入信息，选择不同Compute表达的运算过程
+
 - Muls算子功能：实现一个Tensor和一个Scalar进行乘法运算
 
 ## 算子描述
@@ -53,6 +57,7 @@
   </tbody></table>
 
 ## 样例支持的产品
+
 - Ascend 950PR/Ascend 950DT
 
 ## 目录结构
@@ -64,13 +69,17 @@
 | [README.md](./README.md) | Muls样例算子的说明文档 |
 
 ## Muls样例算子的编译和运行
+
 - 编译
 在代码仓根目录下执行：
+
 ```bash
 bash scripts/build.sh -DSOC=ascend950 muls
 ```
+
 - 运行
 在代码仓目录下执行：
+
 ```bash
 output/bin/muls --help // 查看帮助
 output/bin/muls --shape=16,32 // 运行样例
