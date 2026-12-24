@@ -41,6 +41,8 @@ python3 -m pip install -r requirements.txt
 ```sh
 # -n: use the current environment (non-isolated build).
 python3 -m build --wheel -n
+# On Ascend 350, specify NPU_ARCH=ascend350 (default: ascend950).
+NPU_ARCH=ascend350 python3 -m build --wheel -n
 ```
 
 After the build succeeds, the wheel file is generated in the `dist/` directory, named in the following format:
@@ -71,7 +73,7 @@ python setup.py clean
 
 After completing the preceding steps, you can invoke the custom NPU operators provided by ATVOSS in Python through `import ascend_ops`.
 
-Currently available operators: [torch.abs](./csrc/abs/ascend950/abs.cpp) .
+Currently available operators: [torch.abs](./csrc/abs/ascend950/abs.cpp) (Ascend 950 and Ascend 350 share the DAV_3510 implementation).
 
 ## Operator Invocation
 
@@ -91,7 +93,7 @@ result_npu = torch.ops.ascend_ops.abs(a_npu)
 
 To implement a new operator (such as `abs`), you only need to provide a C++ implementation.
 
-1. First, create a folder named after the operator `abs` in the csrc directory, and then create a subfolder `ascend950` in this folder, named after the SoC you are developing for.
+1. First, create a folder named after the operator `abs` in the csrc directory, and then create a subfolder `ascend950` in this folder, named after the SoC you are developing for. Ascend 350 and Ascend 950 share the DAV_3510 architecture; if no separate `ascend350` directory is provided, the `ascend950` directory is reused automatically.
 
 2. Create a `CMakeLists.txt` file in the SoC directory.
 
@@ -99,7 +101,7 @@ To implement a new operator (such as `abs`), you only need to provide a C++ impl
     add_sources("--npu-arch=dav-3510")
     ```
 
-    Here, `dav-3510` is the compilation parameter corresponding to the ascend950 chip. For how to obtain the parameters, see the [NpuArch Description and Usage Guide](https://gitcode.com/cann/ops-math/wiki/NpuArch%E8%AF%B4%E6%98%8E%E5%92%8C%E4%BD%BF%E7%94%A8%E6%8C%87%E5%AF%BC.md).
+    Here, `dav-3510` is the compilation parameter corresponding to the ascend950/ascend350 chip. For how to obtain the parameters, see the [NpuArch Description and Usage Guide](https://gitcode.com/cann/ops-math/wiki/NpuArch%E8%AF%B4%E6%98%8E%E5%92%8C%E4%BD%BF%E7%94%A8%E6%8C%87%E5%AF%BC.md).
 
 3. Create an `abs.cpp` file in the SoC directory (using the operator name as the file name is recommended). This file contains all modules required for developing an AI Core operator.
     - Operator schema registration

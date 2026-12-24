@@ -12,6 +12,7 @@
 ## 样例支持的产品
 
 - Ascend 950PR/Ascend 950DT
+- Ascend 350
 
 ## 算子描述
 

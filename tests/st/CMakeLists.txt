@@ -14,11 +14,11 @@ set(ATVOSS_EXAMPLES_COMMON_SOURCE_DIR ${ATVOSS_DIR}/examples/common)
 add_custom_target(st)
 
 # arch specific compile options
-if(SOC STREQUAL "ascend950")
+if(SOC STREQUAL "ascend950" OR SOC STREQUAL "ascend350")
     set(NPU_ARCH dav-3510)
 else()
     message(FATAL_ERROR
-        "SOC only supports ascend950, but get ${SOC}"
+        "SOC only supports ascend950 or ascend350, but get ${SOC}"
     )
     set(NPU_ARCH)
 endif()

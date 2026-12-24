@@ -59,6 +59,7 @@ Sample overview: This sample describes how to use ATVOSS to implement the single
 ## Applicable Products
 
 - Ascend 950PR/Ascend 950DT
+- Ascend 350
 
 ## Directory Structure
 

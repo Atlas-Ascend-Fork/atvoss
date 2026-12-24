@@ -40,6 +40,7 @@ ATVOSS支持源码编译，进行源码编译前，请确保如下基础依赖�
 
 - **支持的产品**
     - Ascend 950PR/Ascend 950DT
+    - Ascend 350
 
 ### 手动安装CANN包
 

@@ -140,6 +140,7 @@ ATVOSS 适用于以下场景：
 ### 硬件支持
 
 - **Ascend 950PR/Ascend 950DT**
+- **Ascend 350**
 
 ### 软件依赖
 

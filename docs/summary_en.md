@@ -140,6 +140,7 @@ ATVOSS applies to the following scenarios:
 ### Hardware Support
 
 - **Ascend 950PR/Ascend 950DT**
+- **Ascend 350**
 
 ### Software Dependencies
 

@@ -41,6 +41,8 @@ python3 -m pip install -r requirements.txt
 ```sh
 # -n: 使用当前环境（非隔离构建）
 python3 -m build --wheel -n
+# Ascend 350 平台可指定 NPU_ARCH=ascend350（默认 ascend950）
+NPU_ARCH=ascend350 python3 -m build --wheel -n
 ```
 
 构建成功后，Wheel 文件将生成在 `dist/` 目录下，命名格式为：  
@@ -71,7 +73,7 @@ python setup.py clean
 
 完成上述步骤后，即可在 Python 中通过 `import ascend_ops` 调用 ATVOSS 提供的自定义 NPU 算子。
 
-当前已提供算子: [torch.abs](./csrc/abs/ascend950/abs.cpp) 。
+当前已提供算子: [torch.abs](./csrc/abs/ascend950/abs.cpp)（Ascend 950 与 Ascend 350 共用 DAV_3510 实现）。
 
 ## 算子调用
 
@@ -91,15 +93,14 @@ result_npu = torch.ops.ascend_ops.abs(a_npu)
 
 为了实现一个新算子(如`abs`)，您只需要提供一个C++实现即可。
 
-1. 首先您需要在csrc目录下使用算子名`abs`建立一个文件夹，在此文件夹内使用你当前想要开发的soc名建立一个子文件夹`ascend950`。
+1. 首先您需要在csrc目录下使用算子名`abs`建立一个文件夹，在此文件夹内使用你当前想要开发的soc名建立一个子文件夹`ascend950`。Ascend 350 与 Ascend 950 同属 DAV_3510 架构，未单独提供`ascend350`目录时会自动复用`ascend950`目录。
 
 2. 在soc目录下新建一个`CMakeLists.txt`
 
     ```text
     add_sources("--npu-arch=dav-3510")
     ```
-
-    这里`dav-3510`为ascend950芯片对应的编译参数，获取方法参考[NpuArch说明和使用指导](https://gitcode.com/cann/ops-math/wiki/NpuArch%E8%AF%B4%E6%98%8E%E5%92%8C%E4%BD%BF%E7%94%A8%E6%8C%87%E5%AF%BC.md)。
+    这里`dav-3510`为ascend950/ascend350芯片对应的编译参数，获取方法参考[NpuArch说明和使用指导](https://gitcode.com/cann/ops-math/wiki/NpuArch%E8%AF%B4%E6%98%8E%E5%92%8C%E4%BD%BF%E7%94%A8%E6%8C%87%E5%AF%BC.md)。
 
 3. 在soc目录下新建一个`abs.cpp`(建议使用算子名为文件名)。这个文件包含了开发一个AI Core算子所需要的全部模块。
     - 算子Schema注册

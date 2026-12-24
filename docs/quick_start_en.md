@@ -40,6 +40,7 @@ ATVOSS supports source code compilation. Before compiling the source code, ensur
 
 - **Supported products**
     - Ascend 950PR/Ascend 950DT
+    - Ascend 350
 
 ### Manually Installing CANN Packages
 
